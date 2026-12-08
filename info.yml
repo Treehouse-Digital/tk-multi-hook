@@ -1,0 +1,15 @@
+display_name: Generic Hook dispatching App
+description: |
+  Runs hook for app-based events and actions.
+
+  Useful for when engine/core hooks aren't enough, but writing a dedicated app is overkill.
+
+# Required minimum versions for this item to run
+requires_shotgun_version:
+requires_core_version: "v0.18.50"  # Earliest FileCloseEvent is available
+requires_engine_version:
+
+configuration:
+  hook:
+    description: Hook to run, depending on fetch and engine
+    type: hook

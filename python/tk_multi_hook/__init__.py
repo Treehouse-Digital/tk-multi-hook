@@ -1,0 +1,5 @@
+"""Expose `.BaseHook` class."""
+
+from .base import BaseHook
+
+__all__ = ("BaseHook",)
