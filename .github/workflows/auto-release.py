@@ -171,7 +171,7 @@ def release() -> None:
         encoding="utf-8",
         check=True,
     )
-    with SUMMARY.open("r", encoding="utf-8") as summary:
+    with SUMMARY.open("a", encoding="utf-8") as summary:
         gh("release", "view", tag, stdout=summary, encoding="utf-8", check=True)
 
 

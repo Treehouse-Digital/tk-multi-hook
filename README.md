@@ -12,7 +12,7 @@ my-hook:
   location:  # Alternatively, move contents into app_locations.yml
     type: github_release
     organization: Treehouse-Digital
-    repository: tk-multi-hooks
+    repository: tk-multi-hook
     version: 0.1.0  # Bump as necessary
   hook: "{config}/my_hook.py"
 ```
@@ -22,7 +22,10 @@ Then in configurations `hooks/my_hook.py`, paste the below contents and adapt to
 ```python
 """Arbitrary Hook."""
 
+from __future__ import annotations
+
 from sgtk import Context, get_hook_baseclass
+from sgtk.platform.events import EngineEvent, FileCloseEvent, FileOpenEvent
 
 
 class MyHook(get_hook_baseclass()):

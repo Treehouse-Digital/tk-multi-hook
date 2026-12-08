@@ -13,4 +13,3 @@ configuration:
   hook:
     description: Hook to run, depending on fetch and engine
     type: hook
-    default_value: ""
