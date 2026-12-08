@@ -41,6 +41,11 @@ class MultiHookApp(Application):
 
     # --- End of new additions, begin existing Application methods ---
 
+    @property
+    def context_change_allowed(self) -> bool:
+        """Always allow context change for this app."""
+        return True
+
     def init_app(self) -> None:
         """Set internal hook."""
         self.hook.init_app()

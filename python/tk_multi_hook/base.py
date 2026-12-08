@@ -1,4 +1,9 @@
-"""Hook used as base class for all other hooks."""
+"""Base class for the hook that ``tk-multi-hooks`` runs.
+
+Set the app's ``hook`` setting to your hook file. In that file, subclass
+``sgtk.get_hook_baseclass()``, which resolves to ``BaseHook``, and override only the
+callbacks you need. Every callback does nothing by default.
+"""
 
 from __future__ import annotations
 
@@ -14,20 +19,25 @@ if TYPE_CHECKING:
 
 
 class BaseHook(get_hook_baseclass()):
-    """Dud implementation of a hook."""
+    """Base class for app hooks. All callbacks are no-ops by default.
+
+    The app creates one hook instance and keeps it across context changes, so you can
+    store state on it. ``self.parent`` is the app, and ``self.parent.engine`` is the
+    engine.
+    """
 
     def init_app(self) -> None:
-        """Do something after hook has been initialized during `.Application.init_app`.
+        """Called once per app instance, while the engine is still loading apps.
 
-        Cannot guarantee exact stage of engine initialization, or overall application
-        setup has been reached when this is called.
+        Other apps may not be loaded yet, and the engine may not be fully initialised.
+        Use ``post_engine_init_callback`` for work that needs the engine to be ready.
         """
 
     def post_hook_created(self) -> None:
-        """Do something immediately after the hook instance has been created.
+        """Called once, immediately after the hook instance is created.
 
-        This may be triggered when ``hook`` property is accessed before it's initialised
-        by `.Application.init_app`.
+        This runs before ``init_app``, or whenever app's ``hook`` property is first
+        accessed, so keep it to setup that doesn't depend on other callbacks.
         """
 
     def pre_context_change(
@@ -35,11 +45,10 @@ class BaseHook(get_hook_baseclass()):
         current: Context | None,
         new: Context | None,
     ) -> None:
-        """Do something when app's context is about to change.
+        """Called before the engine changes context, for every app in its pool.
 
-        Only called for apps that set ``context_change_allowed`` to ``True``. Runs for
-        every app in the engine's persistent app pool, including apps not active in the
-        new context.
+        ``current`` is the context being left and ``new`` is the target context. The
+        pool includes apps that won't be active in the new context.
         """
 
     def post_context_change(
@@ -47,31 +56,42 @@ class BaseHook(get_hook_baseclass()):
         previous: Context | None,
         current: Context | None,
     ) -> None:
-        """Do something when app's context has finished changing.
+        """Called after the engine changes context, for apps reused in the new context.
 
-        Only called for apps reused in the new context. Apps freshly loaded in the new
-        context get ``init_app`` instead, and this is skipped if reinitialization raises.
-        Do not assume it pairs with ``pre_context_change``.
+        ``previous`` is the context being left and ``current`` is the new one. Apps loaded
+        fresh for the new context get ``init_app`` instead. If reusing this app raises,
+        the engine reloads it and this method isn't called. So don't assume each
+        ``pre_context_change`` has a matching call here.
         """
 
     def post_engine_init_callback(self) -> None:
-        """Do something when engine finished init.
+        """Called once the engine has finished initialising, including all its apps.
 
-        Warning: this may be triggered after every context change! It is up to
-        subclasses to handle this behavior as they see fit.
+        The engine calls this again after every context change. Guard any one-off work
+        with a flag if it must run only once.
         """
 
     def destroy_app(self) -> None:
-        """Do something when the app is being destroyed by its engine."""
+        """Called when the engine is destroyed, before its ``destroy_engine``.
+
+        Release any resources this hook opened.
+        """
 
     def event_engine(self, event: EngineEvent) -> None:
-        """Do something when the engine emits any event.
+        """Called for every engine event, before any type-specific callback.
 
-        Called for every engine event, including file open and close events.
+        To act on one event type, check the event with ``isinstance``. Events can fire
+        often, so keep this fast.
         """
 
     def event_file_open(self, event: FileOpenEvent) -> None:
-        """Do something when the engine emits a file open event."""
+        """Called for file open events, after ``event_engine``.
+
+        ``event.file_path`` is the file that was opened.
+        """
 
     def event_file_close(self, event: FileCloseEvent) -> None:
-        """Do something when the engine emits a file close event."""
+        """Called for file close events, after ``event_engine``.
+
+        ``event.file_path`` is the file that was closed.
+        """

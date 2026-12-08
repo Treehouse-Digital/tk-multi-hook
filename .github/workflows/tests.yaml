@@ -1,0 +1,40 @@
+---
+name: Tests
+
+"on":
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  integration-test:
+    name: Integration Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: tk-multi-hook
+
+      - uses: actions/checkout@v7
+        with:
+          repository: shotgunsoftware/tk-core
+          path: tk-core
+          lfs: true
+          submodules: true
+
+      - uses: actions/checkout@v7
+        with:
+          repository: shotgunsoftware/tk-shell
+          path: tk-shell
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: 3.11
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install git+https://github.com/shotgunsoftware/tk-toolchain.git#egg=tk-toolchain
+
+      - name: Run integration tests
+        working-directory: tk-multi-hook
+        run: pytest --tb=short -v tests
