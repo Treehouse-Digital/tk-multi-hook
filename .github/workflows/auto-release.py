@@ -164,6 +164,7 @@ def release() -> None:
         "release",
         "create",
         tag,
+        f"--target={os.environ['GITHUB_SHA']}",
         "--latest",
         f"--title={tag}",
         "--notes-file=-",
