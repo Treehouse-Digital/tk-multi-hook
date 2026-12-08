@@ -58,9 +58,9 @@ class BaseHook(get_hook_baseclass()):
     ) -> None:
         """Called after the engine changes context, for apps reused in the new context.
 
-        ``previous`` is the context being left and ``current`` is the new one. Apps loaded
-        fresh for the new context get ``init_app`` instead. If reusing this app raises,
-        the engine reloads it and this method isn't called. So don't assume each
+        ``previous`` is the context being left and ``current`` is the new one. Apps
+        loaded fresh for the new context get ``init_app`` instead. If reusing this app
+        raises, the engine reloads it and this method isn't called. So don't assume each
         ``pre_context_change`` has a matching call here.
         """
 

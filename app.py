@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from functools import cached_property
 from types import ModuleType
 from typing import TYPE_CHECKING
 
@@ -19,14 +18,12 @@ if TYPE_CHECKING:
 class MultiHookApp(Application):
     """Setup hook to receive different callbacks."""
 
-    @cached_property
     def tk_multi_hook(self) -> ModuleType:
-        """Cached, imported `.tk_multi_hook` module."""
+        """Imported `.tk_multi_hook` module."""
         return self.import_module("tk_multi_hook")
 
-    @cached_property
     def hook(self):
-        """Cached hook instance, created on-demand if not already set."""
+        """Current hook instance, created on-demand if not already set."""
         if not getattr(self, "_hook", None):
             hook_path = self.get_setting("hook")
             try:  # In-case called before logger is initialised
