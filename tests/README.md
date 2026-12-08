@@ -1,4 +1,4 @@
-# tk-multi-hooks tests
+# tk-multi-hook tests
 
 Integration tests for `MultiHooksApp` in [app.py](../app.py). They implicitly uses `tk-toolchain` to set up a minimal Toolkit configuration, start a `tk-shell` engine, and check the callbacks the app forwards to its hook.
 

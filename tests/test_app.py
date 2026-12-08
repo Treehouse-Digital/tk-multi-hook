@@ -1,14 +1,20 @@
-"""Integration tests: a tk-shell engine loads and drives the tk-multi-hooks app."""
+"""Integration tests: a tk-shell engine loads and drives the tk-multi-hook app."""
+
+from typing import TYPE_CHECKING
 
 import pytest
+from sgtk.hook import Hook
 from sgtk.platform.events import FileCloseEvent, FileOpenEvent
 
-APP_NAME = "tk-multi-hooks"
+if TYPE_CHECKING:
+    from tank.hook import Hook
 
 
 @pytest.fixture
-def hook(engine):
-    return engine.apps[APP_NAME].hook
+def hook(engine) -> Hook:
+    """Return the hook instance from the tk-multi-hook app."""
+    # Must match tests/fixtures/config/env/test.yml:engines:tk-shell:apps
+    return engine.apps["tk-multi-hook"].hook
 
 
 def test_hook_is_created_and_initialised_on_engine_start(hook):

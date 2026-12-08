@@ -16,13 +16,13 @@ if TYPE_CHECKING:
     from tank.platform.events import EngineEvent, FileCloseEvent, FileOpenEvent
 
 
-class MultiHooksApp(Application):
+class MultiHookApp(Application):
     """Setup hook to receive different callbacks."""
 
     @cached_property
-    def tk_multi_hooks(self) -> ModuleType:
-        """Cached, imported `.tk_multi_hooks` module."""
-        return self.import_module("tk_multi_hooks")
+    def tk_multi_hook(self) -> ModuleType:
+        """Cached, imported `.tk_multi_hook` module."""
+        return self.import_module("tk_multi_hook")
 
     @cached_property
     def hook(self):
@@ -34,7 +34,7 @@ class MultiHooksApp(Application):
             finally:
                 self._hook = self.create_hook_instance(
                     hook_path,
-                    base_class=self.tk_multi_hooks.BaseHook,
+                    base_class=self.tk_multi_hook.BaseHook,
                 )
                 self._hook.post_hook_created()
         return self._hook

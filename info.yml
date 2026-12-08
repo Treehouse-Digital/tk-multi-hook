@@ -1,6 +1,6 @@
 display_name: Generic Hook dispatching App
 description: |
-  Runs hooks for app-based events and actions.
+  Runs hook for app-based events and actions.
 
   Useful for when engine/core hooks aren't enough, but writing a dedicated app is overkill.
 

@@ -4,7 +4,7 @@ engines:
       type: path
       path: $SHOTGUN_REPOS_ROOT/tk-shell
     apps:
-      tk-multi-hooks:
+      tk-multi-hook:
         location:
           type: path
           path: $SHOTGUN_CURRENT_REPO_ROOT
