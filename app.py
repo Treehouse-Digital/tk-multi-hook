@@ -18,10 +18,12 @@ if TYPE_CHECKING:
 class MultiHookApp(Application):
     """Setup hook to receive different callbacks."""
 
+    @property
     def tk_multi_hook(self) -> ModuleType:
         """Imported `.tk_multi_hook` module."""
         return self.import_module("tk_multi_hook")
 
+    @property
     def hook(self):
         """Current hook instance, created on-demand if not already set."""
         if not getattr(self, "_hook", None):
