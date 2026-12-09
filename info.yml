@@ -13,7 +13,7 @@ configuration:
   allow_context_change:
     description: Whether the app allows context changes (yes by default).
     type: bool
-    default: true
+    default_value: true
 
   hook:
     description: Hook to run, depending on fetch and engine

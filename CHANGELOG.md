@@ -27,5 +27,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 [0.1.0]: https://github.com/Treehouse-Digital/tk-multi-hook/releases/tag/0.1.0
-
 [0.2.0]: https://github.com/Treehouse-Digital/tk-multi-hook/releases/tag/0.2.0

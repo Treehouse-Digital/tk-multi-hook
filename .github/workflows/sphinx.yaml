@@ -32,8 +32,7 @@ jobs:
           path: docs/_build
 
   deploy:
-    if: true  # Switch to one below after tested
-    # if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request'
 
     needs: build
     permissions:
