@@ -13,7 +13,7 @@ my-hook:
     type: github_release
     organization: Treehouse-Digital
     repository: tk-multi-hook
-    version: 0.1.0  # Bump as necessary
+    version: 0.2.0  # Bump as necessary
   hook: "{config}/my_hook.py"
   allow_context_change: true  # Optional, defaults to true
 ```
