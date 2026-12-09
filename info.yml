@@ -10,6 +10,11 @@ requires_core_version: "v0.18.50"  # Earliest FileCloseEvent is available
 requires_engine_version:
 
 configuration:
+  allow_context_change:
+    description: Whether the app allows context changes (yes by default).
+    type: bool
+    default: true
+
   hook:
     description: Hook to run, depending on fetch and engine
     type: hook

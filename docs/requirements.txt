@@ -1,0 +1,6 @@
+# (uv) pip install -r docs/requirements.txt
+# sphinx-build docs docs/_build
+sphinx>=8.1
+m2r2                  # mdinclude and lightweight .md parsing
+sphinx-autoapi>=0.1.0
+furo                  # Theme
