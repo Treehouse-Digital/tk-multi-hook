@@ -81,7 +81,7 @@ class MultiHookApp(Application):
 
     def post_engine_init(self) -> None:
         """Trigger hook's post engine init callback."""
-        self.hook.post_engine_init_callback()
+        self.hook.post_engine_init()
 
     def destroy_app(self) -> None:
         """Trigger hook's destroy callback."""

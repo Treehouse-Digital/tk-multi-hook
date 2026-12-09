@@ -30,7 +30,7 @@ class BaseHook(get_hook_baseclass()):
         """Called once per app instance, while the engine is still loading apps.
 
         Other apps may not be loaded yet, and the engine may not be fully initialised.
-        Use ``post_engine_init_callback`` for work that needs the engine to be ready.
+        Use ``post_engine_init`` for work that needs the engine to be ready.
         """
 
     def post_hook_created(self) -> None:
@@ -64,7 +64,7 @@ class BaseHook(get_hook_baseclass()):
         ``pre_context_change`` has a matching call here.
         """
 
-    def post_engine_init_callback(self) -> None:
+    def post_engine_init(self) -> None:
         """Called once the engine has finished initialising, including all its apps.
 
         The engine calls this again after every context change. Guard any one-off work
