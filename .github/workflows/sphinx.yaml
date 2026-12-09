@@ -1,0 +1,51 @@
+name: Sphinx Documentation
+on:
+  push:
+    branches: [main]
+    paths: &docs-paths
+      - "docs/**"
+      - "python/**"
+      - "app.py"
+  pull_request:
+    paths: *docs-paths
+
+jobs:
+  build:
+    name: Build Sphinx Documentation
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: 3.13
+          cache: 'pip'
+      - run: pip install -r docs/requirements.txt
+      - run: >-
+          sphinx-build --fresh-env --show-traceback -vv
+          docs docs/_build
+
+      - name: Upload static files as artifact
+        id: deployment
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/_build
+
+  deploy:
+    if: true  # Switch to one below after tested
+    # if: github.event_name != 'pull_request'
+
+    needs: build
+    permissions:
+      pages: write      # to deploy to Pages
+      id-token: write   # to verify the deployment originates from an appropriate source
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -119,7 +119,6 @@ html_theme_options = {
 
 # -- autoapi.extension --------------------------------------------------------
 autoapi_dirs = [str(__repo_root__)]
-# autoapi_ignore = [f"{__repo_root__ / 'python' / '__init__.py'}"] + [
 autoapi_ignore = ["*/__init__.py"] + [
     f"{__repo_root__ / folder / '*'}" for folder in (".*", "docs", "tests")
 ]

@@ -15,6 +15,7 @@ my-hook:
     repository: tk-multi-hook
     version: 0.1.0  # Bump as necessary
   hook: "{config}/my_hook.py"
+  allow_context_change: true  # Optional, defaults to true
 ```
 
 Then in configurations `hooks/my_hook.py`, paste the below contents and adapt to your needs.
