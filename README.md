@@ -13,8 +13,9 @@ my-hook:
     type: github_release
     organization: Treehouse-Digital
     repository: tk-multi-hook
-    version: 0.1.0  # Bump as necessary
+    version: 0.2.0  # Bump as necessary
   hook: "{config}/my_hook.py"
+  allow_context_change: true  # Optional, defaults to true
 ```
 
 Then in configurations `hooks/my_hook.py`, paste the below contents and adapt to your needs.
@@ -40,7 +41,7 @@ class MyHook(get_hook_baseclass()):
         """Called once per app instance, while the engine is still loading apps.
 
         Other apps may not be loaded yet, and the engine may not be fully initialised.
-        Use ``post_engine_init_callback`` for work that needs the engine to be ready.
+        Use ``post_engine_init`` for work that needs the engine to be ready.
         """
 
     def post_hook_created(self) -> None:
@@ -74,7 +75,7 @@ class MyHook(get_hook_baseclass()):
         ``pre_context_change`` has a matching call here.
         """
 
-    def post_engine_init_callback(self) -> None:
+    def post_engine_init(self) -> None:
         """Called once the engine has finished initialising, including all its apps.
 
         The engine calls this again after every context change. Guard any one-off work

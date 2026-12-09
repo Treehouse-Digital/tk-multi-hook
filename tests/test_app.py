@@ -21,7 +21,7 @@ def test_hook_is_created_and_initialised_on_engine_start(hook):
     assert hook.calls == [
         ("post_hook_created", None),
         ("init_app", None),
-        ("post_engine_init_callback", None),
+        ("post_engine_init", None),
     ]
 
 

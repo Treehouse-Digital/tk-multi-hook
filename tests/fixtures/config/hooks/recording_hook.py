@@ -20,9 +20,9 @@ class RecordingHook(HookBaseClass):
         self.calls.append(("init_app", None))
         super().init_app()
 
-    def post_engine_init_callback(self):
-        self.calls.append(("post_engine_init_callback", None))
-        super().post_engine_init_callback()
+    def post_engine_init(self):
+        self.calls.append(("post_engine_init", None))
+        super().post_engine_init()
 
     def destroy_app(self):
         self.calls.append(("destroy_app", None))
