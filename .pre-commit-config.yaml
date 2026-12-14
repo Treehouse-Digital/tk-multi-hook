@@ -31,7 +31,7 @@ repos:
       - id: changelog-versions-linked
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.22 # Ruff version.
+    rev: v0.17.7 # Ruff version.
     hooks: # Run linting and formatting.
       - id: ruff-check
         args: ["--fix"]

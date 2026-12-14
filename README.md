@@ -106,5 +106,4 @@ class MyHook(get_hook_baseclass()):
 
         ``event.file_path`` is the file that was closed.
         """
-
 ```
